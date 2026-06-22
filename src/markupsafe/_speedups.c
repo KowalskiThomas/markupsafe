@@ -151,8 +151,11 @@ escape_unicode_kind4(PyUnicodeObject *in)
 static PyObject*
 escape_unicode(PyObject *self, PyObject *s)
 {
-	if (!PyUnicode_Check(s))
+	if (!PyUnicode_Check(s)) {
+		PyErr_Format(PyExc_TypeError, "expected str, got %s",
+					 Py_TYPE(s)->tp_name);
 		return NULL;
+	}
 
     // This check is no longer needed in Python 3.12.
 	if (PyUnicode_READY(s))
@@ -167,6 +170,7 @@ escape_unicode(PyObject *self, PyObject *s)
 		return escape_unicode_kind4((PyUnicodeObject*) s);
 	}
 	assert(0);  /* shouldn't happen */
+	PyErr_SetString(PyExc_SystemError, "unexpected PyUnicode_KIND");
 	return NULL;
 }
 
