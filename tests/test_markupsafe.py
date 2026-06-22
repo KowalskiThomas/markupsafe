@@ -206,3 +206,10 @@ def test_soft_str() -> None:
     assert type(soft_str("")) is str  # noqa: E721
     assert type(soft_str(Markup())) is Markup  # noqa: E721
     assert type(soft_str(15)) is str  # noqa: E721
+
+
+def test_speedups_escape_inner_non_str() -> None:
+    speedups = pytest.importorskip("markupsafe._speedups")
+
+    with pytest.raises(TypeError):
+        speedups._escape_inner(123)
