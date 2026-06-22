@@ -5,6 +5,8 @@ Unreleased
 
 -   Drop support for Python 3.9.
 -   Remove previously deprecated code.
+-   The C speedups ``_escape_inner`` raises ``TypeError`` instead of
+    ``SystemError`` when called with a non-string argument.
 
 
 Version 3.0.3
